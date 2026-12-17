@@ -1,0 +1,23 @@
+diff --git a/src/ds4/ds4_gguf.cu b/src/ds4/ds4_gguf.cu
+index a9a8ada..d6d2e3d 100644
+--- a/src/ds4/ds4_gguf.cu
++++ b/src/ds4/ds4_gguf.cu
+@@ -1,5 +1,6 @@
+ // src/ds4/ds4_gguf.cu - a GGUF's BF16 matrices and MXFP4 experts on the device (see ds4_gguf.cuh).
+ #include "ds4_gguf.cuh"
++#include "maya/kernels/dp4a.hpp"
+ #include "ds4_pdl.cuh"
+ #include "maya/kernels/lane_xor.hpp"   // warp sums in registers on RDNA
+ 
+diff --git a/src/ds4/ds4_iq.cu b/src/ds4/ds4_iq.cu
+index b05dcc6..5e64f22 100644
+--- a/src/ds4/ds4_iq.cu
++++ b/src/ds4/ds4_iq.cu
+@@ -4,6 +4,7 @@
+ #include <maya/kernels/rdna_wmma.hpp>
+ #endif
+ #include "ds4_iq.cuh"
++#include "maya/kernels/dp4a.hpp"
+ #include "ds4_iq1_codes.hpp"
+ #include "ds4_iq_dn_pair.hpp"
+ #include "ds4_par_exp.h"
